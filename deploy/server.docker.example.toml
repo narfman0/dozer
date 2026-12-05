@@ -1,0 +1,23 @@
+# Config for the docker compose service in deploy/. Copy to server.toml next to docker-compose.yml (mode 600)
+# and fill in the keys. See server/server.example.toml for what each setting does.
+host = "0.0.0.0"
+port = 8650
+api_key = "CHANGE_ME"                 # the phone's bearer token
+log_dir = "/log"
+# Set when Hermes runs on another machine, so it knows how to read the log:
+# log_hint = "on the host nas in /srv/dozer/log (read them with ssh nas, they are not on this machine)"
+names = ["dozer", "doza", "doser", "dozier", "dozor", "dozy", "dozey", "dosa", "dowser", "dozar"]
+loose_names = true
+followup_window_s = 8
+max_unnamed_turns = 3
+first_notice_s = 3
+notice_every_s = 45
+
+[stt]
+url = "http://host.docker.internal:8000"   # speaches on the docker host
+model = "Systran/faster-distil-whisper-small.en"
+
+[hermes]
+url = "http://hermes-host:8642"
+conversation = "dozer"
+key = "CHANGE_ME"                     # API_SERVER_KEY from ~/.hermes/.env on the Hermes host

@@ -1,0 +1,14 @@
+__pycache__/
+.venv/
+.pytest_cache/
+*.egg-info/
+server.toml
+.toolchain
+.gradle/
+.kotlin/
+build/
+local.properties
+*.apk
+*.jks
+.idea/
+*.log

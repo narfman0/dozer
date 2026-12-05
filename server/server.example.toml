@@ -1,0 +1,32 @@
+# Copy to server.toml (git-ignored) and run: uv run dozer-server --config server.toml
+host = "0.0.0.0"
+port = 8650
+# The phone sends this as a bearer token. Generate one: python3 -c "import secrets; print(secrets.token_urlsafe(32))"
+api_key = "CHANGE_ME"
+log_dir = "~/.local/share/dozer/log"
+# Set when Hermes runs on another machine than this server, so it knows how to read the log. Example:
+# log_hint = "on the host nas in /srv/dozer/log (read them with ssh nas)"
+# Words that count as the wake name in a transcript (lower case).
+names = ["dozer", "doza", "doser", "dozier", "dozor", "dozy", "dozey", "dosa", "dowser", "dozar"]
+# Also accept "Those are <command word> ..." at the start of a sentence as the name. The speech-to-text model
+# writes a spoken "Dozer, count to three" that way about a quarter to half of the time. Costs an occasional
+# false start on real sentences such as "Those are show dogs".
+loose_names = true
+# Speech this soon after a reply finished playing is treated as a follow-up, no name needed.
+followup_window_s = 8
+# After this many answers in a row to speech without the name (follow-ups, talking over), the name is needed
+# again. Stops the phone's own voice, a TV or another person from keeping a conversation going.
+max_unnamed_turns = 3
+# While Hermes is working with nothing to say yet, the phone says "One moment." after first_notice_s and
+# "Still working on it." every notice_every_s after that.
+first_notice_s = 3
+notice_every_s = 45
+
+[stt]
+url = "http://localhost:8000"   # speaches
+model = "Systran/faster-distil-whisper-small.en"
+
+[hermes]
+url = "http://localhost:8642"
+conversation = "dozer"
+# key = "..."   # optional; otherwise HERMES_API_KEY, otherwise API_SERVER_KEY from ~/.hermes/.env

@@ -1,0 +1,26 @@
+# dozer-server as a docker compose service. Directory layout next to this file:
+#   src/         the repo's server/ directory (copied over, see README)
+#   server.toml  config with both keys, mode 600, not in git
+#   log/         the transcript, one markdown file per day
+services:
+  dozer:
+    build: ./src
+    image: dozer-server:local
+    container_name: dozer
+    restart: unless-stopped
+    user: "1000:1000"            # owner of the log files on the host
+    ports:
+      - "8650:8650"
+    environment:
+      - TZ=UTC                   # log timestamps use this zone; set your own
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # if speaches runs on this host, port 8000
+    volumes:
+      - ./server.toml:/config/server.toml:ro
+      - ./log:/log
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8650/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s

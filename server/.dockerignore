@@ -1,0 +1,6 @@
+.venv
+tests
+tools
+server.toml
+**/__pycache__
+.pytest_cache
